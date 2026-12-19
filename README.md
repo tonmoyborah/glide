@@ -1,6 +1,6 @@
 # Glide
 
-![macOS 14+](https://img.shields.io/badge/macOS-14%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5%20%7C%206-orange) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Build](https://github.com/tonmoyborah/glide/actions/workflows/build.yml/badge.svg)](https://github.com/tonmoyborah/glide/actions/workflows/build.yml) ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5%20%7C%206-orange) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **Hands-free slides for macOS.** Say "next slide" and your presentation moves on.
 
