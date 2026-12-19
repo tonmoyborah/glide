@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glide practice deck</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0f14; color: #f2f4f8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; overflow: hidden; }
+  .slide { position: absolute; inset: 0; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center; padding: 8vw;
+    opacity: 0; transform: translateX(40px); transition: opacity .35s ease, transform .35s ease; }
+  .slide.on { opacity: 1; transform: none; }
+  .slide.past { transform: translateX(-40px); }
+  h1 { font-size: 6vw; margin: 0 0 .3em; letter-spacing: -0.02em; }
+  p { font-size: 2vw; color: #9aa3b2; margin: 0; max-width: 60vw; line-height: 1.4; }
+  .n { position: fixed; bottom: 24px; right: 32px; font-size: 14px; color: #5d6676; font-variant-numeric: tabular-nums; }
+  .k { position: fixed; bottom: 24px; left: 32px; font-size: 13px; color: #5d6676; }
+  em { color: #4fe39a; font-style: normal; }
+</style>
+</head>
+<body>
+<section class="slide"><h1>Glide practice deck</h1><p>Say <em>“next slide”</em> to move on. Click here first so Chrome has focus.</p></section>
+<section class="slide"><h1>Slide 2</h1><p>Nice. Now say <em>“go back”</em> to return.</p></section>
+<section class="slide"><h1>Slide 3</h1><p>Talk normally. “Next, we’ll look at growth” does <em>not</em> move the slide; only “next slide” does.</p></section>
+<section class="slide"><h1>Slide 4</h1><p>Click the widget to pause during Q&amp;A. Click again to resume.</p></section>
+<section class="slide"><h1>Slide 5</h1><p>Press F (or say nothing and press F) for full screen. That’s it.</p></section>
+<div class="n" id="n"></div>
+<div class="k" id="k">waiting for a key…</div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = 0;
+  window.slideIndex = () => i;
+  window.keyLog = [];
+  function show() {
+    slides.forEach((s, j) => { s.classList.toggle('on', j === i); s.classList.toggle('past', j < i); });
+    document.getElementById("n").textContent = `${i + 1} / ${slides.length}`;
+    document.title = `Slide ${i + 1} of ${slides.length} · Glide practice`;
+  }
+  document.addEventListener('keydown', e => {
+    keyLog.push(e.key);
+    document.getElementById('k').textContent = `last key: ${e.key}`;
+    if (['ArrowRight', 'Enter', ' ', 'PageDown'].includes(e.key)) i = Math.min(i + 1, slides.length - 1);
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) i = Math.max(i - 1, 0);
+    else if (e.key === 'f') document.documentElement.requestFullscreen?.();
+    else return;
+    e.preventDefault();
+    show();
+  });
+  show();
+</script>
+</body>
+</html>
