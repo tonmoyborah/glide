@@ -1,17 +1,19 @@
 # Glide
 
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5%20%7C%206-orange) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 **Hands-free slides for macOS.** Say "next slide" and your presentation moves on.
 
 Glide is a small floating pill that sits on top of everything, including full-screen presentations. It listens for a few spoken commands and presses the right key in whatever app is in front: Google Slides in Chrome, Keynote, PowerPoint, Canva, a PDF, anything that moves slides with the arrow keys.
 
 - **Fast.** It acts on Apple's live, word-by-word transcript, so the slide moves while you're still finishing the phrase.
-- **Private.** Speech recognition runs on your Mac. Nothing is sent anywhere.
+- **Private.** On macOS 26+, speech recognition runs entirely on your Mac. On older macOS it uses the on-device model when your Mac has one, and otherwise falls back to Apple's speech service. Glide itself sends nothing anywhere.
 - **Ignores normal talk.** "Next, let's look at revenue" does nothing; "next slide" moves the slide.
 - **Never steals focus.** You can click and drag the pill, and your presentation keeps the keyboard.
 
 ## Install
 
-You need macOS 14 or later and Apple's command-line developer tools (`xcode-select --install` if you don't have them). Glide works best on macOS 26 or later, where it uses Apple's newer speech engine.
+You need macOS 14 or later and Apple's command-line developer tools (`xcode-select --install` if you don't have them). Glide works best on macOS 26 or later with Xcode 26 / Swift 6.2+ tools, where it uses Apple's newer speech engine. Older tools still build it with the classic engine.
 
 ```bash
 git clone https://github.com/tonmoyborah/glide.git

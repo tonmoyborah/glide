@@ -8,6 +8,7 @@ Newest first. One entry per working session: what changed, what I learned, what'
 
 - Added `install.sh`, `uninstall.sh`, a README and an MIT license, so anyone can clone and install.
 - Builds from source for the Mac's own architecture. The new speech engine compiles only with a Swift 6.2+ toolchain, so older setups still build.
+- Published at github.com/tonmoyborah/glide. Corrected the README privacy note: before macOS 26 the engine can fall back to Apple's servers.
 - Full transcripts in the log are now opt-in. By default only commands and their trigger words are logged.
 
 ## 2026-12-17: Made it reliable for a real presentation
